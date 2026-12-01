@@ -1,0 +1,70 @@
+DATASET INFORMATION - Lahore hourly air quality and weather dataset
+ML Course Project 
+
+1. NAME AND PURPOSE
+   Lahore hourly air quality and weather dataset (built by us from open APIs).
+   Purpose: predict PM2.5 in Lahore 24 hours ahead (regression).
+
+2. SOURCE
+   - Air quality data: Open-Meteo Air Quality API
+     https://air-quality-api.open-meteo.com/v1/air-quality
+     (modeled data, not ground sensors; based on CAMS atmospheric composition forecasts)
+   - Weather data: Open-Meteo Historical Weather API
+     https://archive-api.open-meteo.com/v1/archive
+     (reanalysis data)
+   - Website: https://open-meteo.com/
+   - Location: Lahore, latitude 31.5497, longitude 74.3436, timezone Asia/Karachi
+   - Period requested: 2022-08-01 to 2026-11-01 (hourly)
+   - Downloaded on: 2026-11-04
+   - License / terms: Open-Meteo open data terms.  Open-Meteo encourages users to acknowledge Open-Meteo as the          source of weather data and forecasts used in their research. Proper                                         citation promotes transparency, reproducibility, and collaboration                                                  within the scientific community.
+     Source code is available on GitHub under the GNU Affero General Public                                              Licence Version 3 (AGPLv3) or any later version.
+
+3. SIZE
+   - Raw file: 37,296 rows x 16 columns (lahore_air_quality.csv)
+   - After cleaning and creating the target: 37,195 rows
+   - Input features: 17 (14 original features + current PM2.5 + hour + month)
+   - Target: PM2.5 24 hours later (target = pm2_5 shifted by -24 hours)
+
+4. COLUMNS (units: please confirm against the Open-Meteo documentation)
+   time                  date and hour of the record
+   pm2_5                 fine particles under 2.5 micrometres (ug/m3)  
+   pm10                  coarse particles (ug/m3)
+   carbon_monoxide       CO gas (ug/m3)
+   nitrogen_dioxide      NO2 gas (ug/m3)
+   sulphur_dioxide       SO2 gas (ug/m3)
+   ozone                 O3 gas (ug/m3)
+   dust                  dust in the air (ug/m3)
+   aerosol_optical_depth how much particles block sunlight (no unit)
+   temperature_2m        temperature at 2 m (degrees C)
+   relative_humidity_2m  humidity (%)
+   surface_pressure      air pressure (hPa)
+   wind_speed_10m        wind speed at 10 m (km/h)
+   wind_direction_10m    wind direction at 10 m (degrees)
+   precipitation         rain (mm)
+   cloud_cover           sky covered by clouds (%)
+   Added by us: hour (0-23), month (1-12), target (PM2.5 24 h ahead)
+
+5. DATA QUALITY
+   - Duplicate rows: 0
+   - Missing values: 77 rows at the start (2022-08-01 00:00 to 2022-08-04 04:00)
+     had no pollutant data in all 8 pollutant columns; these rows were removed.
+     Weather columns had no missing values.
+   - 37 negative ozone values (not physically possible) were set to 0.
+   - Outliers were kept because they are real smog and dust events.
+   - The last 24 rows have no target and were removed.
+
+6. TRAIN / TEST SPLIT (time-based)
+   - Train: 26,036 rows, 2022-08-04 05:00 to 2025-07-24 00:00
+   - Gap: 24 hours removed to prevent leakage
+   - Test: 11,135 rows, 2025-07-25 01:00 to 2026-10-31 23:00
+
+7. PREVIOUS USE
+   A smaller Lahore dataset from the same source family exists on Zenodo:
+   "Air Quality Dataset for Lahore (2022-08-01 to 2026-02-18)",
+   https://doi.org/10.5281/zenodo.18673725
+   The Zenodo dataset contains hourly air quality observation with 37,296 data rows and 16 columns.
+   Our project differs by using hourly data, a longer period, a 24-hour-ahead target,
+   a time-based split, and a comparison of 6 models with 2 baselines.
+
+8. LIMITATIONS
+   Air quality values are modeled, not measured by ground sensors. One city only.
