@@ -1,0 +1,8 @@
+# Python 3.13 (Google Colab)
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+requests
