@@ -1,0 +1,18 @@
+LINKS - Lahore PM2.5 Forecasting (24 hours ahead)
+ML Course Project 
+
+1. Dataset source links
+   - Open-Meteo (main website): https://open-meteo.com/
+   - Air Quality API (pollutants): https://air-quality-api.open-meteo.com/v1/air-quality
+   - Historical Weather API (weather): https://archive-api.open-meteo.com/v1/archive
+   Parameters used: latitude 31.5497, longitude 74.3436, timezone Asia/Karachi,
+   start_date 2022-08-01, end_date 2026-11-01 (hourly data).
+
+2. Google Drive presentation / video link
+   https://drive.google.com/drive/folders/1KSzpUeBtslK9hykvmz87MNAu9nyOTwW_?usp=sharing
+
+3. Other relevant links
+   - Google Colab notebook (LAHORE_AQ_PROJECT): https://colab.research.google.com/drive/10gVLUXJm-K54T-X9IXpVtasVZK8l2Uj2?usp=sharing
+   - Related existing dataset (checked for previous use):
+     "Air Quality Dataset for Lahore (2022-08-01 to 2026-02-18)", Zenodo,
+     https://doi.org/10.5281/zenodo.18673725
