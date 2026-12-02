@@ -1,6 +1,6 @@
 # Lahore PM2.5 Forecasting (24 hours ahead)
 
-Machine Learning course project - Dua Qamar (SAP ID 7014677), Sohaib Mehdi ( SAP ID 70146315) Section I
+Machine Learning course project - Dua Qamar (SAP ID 70146773), Sohaib Mehdi ( SAP ID 70146315) Section I
 
 ## Problem
 Predict the PM2.5 level in Lahore 24 hours ahead from current pollutant and weather data.
